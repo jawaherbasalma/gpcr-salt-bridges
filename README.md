@@ -5,12 +5,11 @@ Reproducible extraction of salt bridges from GPCR structures
 Author: Jawaher Basalma ([ORCID 0009-0000-4159-2813](https://orcid.org/0009-0000-4159-2813))
 
 Salt bridges between transmembrane helices act as conformational
-switches in class A GPCRs. This project extracts them from experimental
-structures and asks whether two independently generated extraction
-pipelines, built from the same written specification, agree on what they
-find. Expected output: a table of salt bridges per structure, the
-agreement rate between the two pipelines, and a catalogue of the cases
-where they disagree.
+switches in class A GPCRs. This project asks whether one of them — the
+ionic lock, between the cytoplasmic ends of helices 3 and 6 — breaks when
+a receptor activates. It compares receptors solved in both an inactive and
+an active state, measuring the distance between generic positions 3.50 and
+6.30 and recording whether a salt bridge is detected between them.
 
 ## Reproduce the results
 
@@ -24,6 +23,10 @@ pixi run reproduce    # downloads the raw data and rebuilds every result
 
 `pixi run reproduce` must work on a fresh clone of this repository. A GitHub
 Action (`.github/workflows/reproduce.yml`) checks that on every push.
+
+`pixi.toml` lists Linux and macOS, not Windows: Nextflow has no Windows
+build, so a `win-64` entry would claim an environment that cannot be solved.
+Windows users can run everything under WSL.
 
 ## What is where
 
@@ -45,12 +48,25 @@ Action (`.github/workflows/reproduce.yml`) checks that on every push.
 Each folder has its own `README.md` with more detail.
 
 ## Data
-Experimentally determined structures of class A GPCRs from the RCSB PDB
-(https://www.rcsb.org/), covering both inactive and active states:
-5–10 structures, a few MB in total, public domain. Downloaded by
+Experimentally determined structures of class A GPCRs from the
+[RCSB PDB](https://www.rcsb.org/), covering both inactive and active
+states: 11 structures, a few MB in total. Downloaded by
 `scripts/01_download_structures.py`. The structure list, source URLs,
 access dates and SHA256 checksums are recorded in
 `metadata/structures.csv`.
+
+Generic (Ballesteros–Weinstein) numbering and the structure catalogue used
+to choose the pairs come from [GPCRdb](https://gpcrdb.org/).
+
+**Data availability.** No data is redistributed in this repository. Every
+structure is downloaded from its public source at run time by a script,
+and the recorded checksums let anyone confirm they received the same files.
+The access date for a structure is updated only when its checksum changes.
+
+**Data licences.** PDB structure files are released under the
+[CC0 1.0 Universal Public Domain Dedication](https://www.wwpdb.org/about/usage-policies).
+GPCRdb data is licensed [CC BY 4.0](https://docs.gpcrdb.org/legal_notice.html).
+We acknowledge the use of the GPCRdb database (https://www.gpcrdb.org).
 
 ## Question and hypothesis
 
@@ -64,9 +80,16 @@ distance between generic positions 3.50 and 6.30.
 Secondary: a salt bridge between those two positions is present in
 inactive structures and absent in active ones.
 
-Comparison: six class A receptors, each solved in both states — rhodopsin,
-beta-2 adrenergic, M2 muscarinic, mu-opioid, A2A adenosine and
-kappa-opioid.
+Comparison: inactive against active. The design is paired — each receptor
+is solved in both states, so differences between receptors cannot explain
+the result.
+
+The committed configuration covers six class A receptors: rhodopsin,
+beta-1 adrenergic, apelin, cholecystokinin A, neurokinin 1 and
+delta-opioid. Five contribute both states. The delta-opioid active
+structure (9YDQ) is skipped by `scripts/01_download_structures.py`, which
+reports why: no region of it aligns to the receptor's UniProt entry, so
+the receptor cannot be told apart from the fusion protein.
 
 ## Results
 
@@ -114,7 +137,13 @@ See `CITATION.cff`. GitHub shows a "Cite this repository" button for it.
 
 ## License
 
-MIT, see `LICENSE`.
+Code in this repository: **MIT**, see `LICENSE`.
+
+Text and figures in this repository, including `reports/report.qmd` and
+this README: **CC BY 4.0**.
+
+Data is not covered by either — it is downloaded from its sources, whose
+licences are stated under [Data](#data) above.
 
 ---
 Project layout generated from the Reproducible and Open Science project template
