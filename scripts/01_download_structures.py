@@ -232,6 +232,7 @@ def main():
 
     write_csv(META_DIR / "structures.csv", structure_rows)
     write_csv(META_DIR / "receptor_regions.csv", region_rows)
+    write_checksums(META_DIR / "sha256sums.txt", structure_rows)
 
     print(f"\n{len(structure_rows)} structures in {META_DIR / 'structures.csv'}")
     print(f"{len(region_rows)} regions in {META_DIR / 'receptor_regions.csv'}")
@@ -249,6 +250,21 @@ def main():
     if unpaired:
         print(f"\n{len(unpaired)} receptor(s) now have only one state: "
               f"{', '.join(unpaired)}")
+
+
+def write_checksums(path, rows):
+    """Write the checksums again in the format sha256sum reads.
+
+    They are already a column of structures.csv, but that is a table for
+    people to read. This file lets anyone verify the downloads without
+    parsing anything:
+
+        sha256sum -c metadata/sha256sums.txt
+
+    Paths are relative to the project root, so run it from there.
+    """
+    lines = [f"{row['sha256']}  data/raw/{row['pdb_id']}.cif" for row in rows]
+    path.write_text("\n".join(lines) + "\n")
 
 
 def write_csv(path, rows):

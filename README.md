@@ -28,6 +28,17 @@ Action (`.github/workflows/reproduce.yml`) checks that on every push.
 build, so a `win-64` entry would claim an environment that cannot be solved.
 Windows users can run everything under WSL.
 
+## Hardware and runtime
+
+No special hardware. The committed configuration runs on an ordinary laptop
+in a few minutes, single-threaded, well under 4 GB of memory, and needs
+about 100 MB of disk for the downloaded structures. The slow step is
+contact detection, roughly a minute per structure on first run and cached
+afterwards.
+
+`config/structures_all.yaml` covers every available pair and takes several
+hours on the same machine.
+
 ## What is where
 
 | Folder | What goes in it | Rule |

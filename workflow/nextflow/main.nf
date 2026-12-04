@@ -56,7 +56,7 @@ process DOWNLOAD {
     """
     set -euo pipefail
     token=\$PWD/download.done
-    cd ${projectDir}/..
+    cd ${projectDir}/../..
     STRUCTURES_CONFIG='${params.config}' python scripts/01_download_structures.py
     touch \$token
     """
@@ -76,7 +76,7 @@ process SALT_BRIDGES {
     """
     set -euo pipefail
     token=\$PWD/salt_bridges.done
-    cd ${projectDir}/..
+    cd ${projectDir}/../..
     python scripts/02_extract_salt_bridges.py
     touch \$token
     """
@@ -96,7 +96,7 @@ process GENERIC_POSITIONS {
     """
     set -euo pipefail
     token=\$PWD/positions.done
-    cd ${projectDir}/..
+    cd ${projectDir}/../..
     STRUCTURES_CONFIG='${params.config}' python scripts/03_map_generic_positions.py
     touch \$token
     """
@@ -117,7 +117,7 @@ process TEST_LOCK {
     """
     set -euo pipefail
     token=\$PWD/test.done
-    cd ${projectDir}/..
+    cd ${projectDir}/../..
     python scripts/04_test_lock.py
     touch \$token
     """
@@ -137,7 +137,7 @@ process FIGURES {
     """
     set -euo pipefail
     token=\$PWD/figures.done
-    cd ${projectDir}/..
+    cd ${projectDir}/../..
     python scripts/figures.py
     touch \$token
     """
@@ -157,7 +157,7 @@ process REPORT {
     """
     set -euo pipefail
     token=\$PWD/report.done
-    cd ${projectDir}/..
+    cd ${projectDir}/../..
     quarto render reports/report.qmd
     touch \$token
     """
