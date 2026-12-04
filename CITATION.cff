@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "GPCR salt bridges"
-abstract: "Reproducible extraction of salt bridges from GPCR structures"
+abstract: "A reproducible pipeline testing whether the TM3-TM6 ionic lock breaks when class A GPCRs activate, using paired inactive and active structures."
 type: software
 authors:
   - given-names: "Jawaher"
@@ -11,4 +11,4 @@ authors:
 repository-code: "https://github.com/jawaherbasalma/gpcr-salt-bridges"
 license: MIT
 version: 0.1.0
-date-released: "2026-11-17"
+date-released: "2026-12-04"
