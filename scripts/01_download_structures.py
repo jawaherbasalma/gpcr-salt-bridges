@@ -154,6 +154,14 @@ def receptor_regions(pdb_id, uniprot):
     return rows, sorted(chains), descriptions
 
 
+def accessed_date(previous, pdb_id, checksum, today):
+    """Keep the recorded date when the file is demonstrably unchanged."""
+    earlier = previous.get(pdb_id)
+    if earlier and earlier.get("sha256") == checksum and earlier.get("accessed"):
+        return earlier["accessed"]
+    return today
+
+
 def main():
     if not CONFIG.exists():
         raise SystemExit(f"Missing {CONFIG}. Run this from the project root.")
@@ -165,6 +173,18 @@ def main():
     META_DIR.mkdir(parents=True, exist_ok=True)
 
     today = date.today().isoformat()
+
+    # The access date records when a structure was fetched, not when this
+    # script last ran. A structure whose checksum still matches the one
+    # recorded is the same file, so its recorded date stands. Without this,
+    # rerunning rewrites every date and the committed provenance record
+    # changes on every run -- which makes the Reproduce workflow's
+    # "committed files must not change" check fail on a clean clone.
+    previous = {}
+    existing = META_DIR / "structures.csv"
+    if existing.exists():
+        with open(existing, newline="") as handle:
+            previous = {row["pdb_id"]: row for row in csv.DictReader(handle)}
     structure_rows, region_rows, skipped = [], [], []
 
     for item in config["structures"]:
@@ -199,7 +219,7 @@ def main():
                 "entities": " | ".join(descriptions),
                 "n_receptor_regions": len(regions),
                 "source_url": url,
-                "accessed": today,
+                "accessed": accessed_date(previous, pdb_id, checksum, today),
                 "sha256": checksum,
                 "note": item.get("note", ""),
             }
